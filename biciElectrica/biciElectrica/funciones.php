@@ -18,32 +18,53 @@ function cargarbicis(): array
 
     return $tabla;
 }
+
 // Devuelve una cadena con la tabla html de bicis operativas
 function mostrartablabicis($tabla): string
 {
-    $cadena = "<table><tr><th>Id</th><th>Coord X</th><th>Cood Y</th><th>Bateria</th></tr>";
-   
+    $cadena = "<table><tr><th>Id</th><th>Coord X</th><th>Coord Y</th><th>Batería</th></tr>";
     
-    $cadena .="</table>";
+    foreach ($tabla as $bici) {
+        // Filtramos para mostrar únicamente las bicicletas operativas
+        if ($bici->operativa) {
+            $cadena .= "<tr>";
+            $cadena .= "<td>" . $bici->id . "</td>";
+            $cadena .= "<td>" . $bici->coordx . "</td>";
+            $cadena .= "<td>" . $bici->coordy . "</td>";
+            $cadena .= "<td>" . $bici->bateria . "%</td>";
+            $cadena .= "</tr>";
+        }
+    }
+   
+    $cadena .= "</table>";
 
     return $cadena;
 }
 
-
 /**
  * Devuelve la bici con menor distancia a las coordenadas de usuario. 
- * @param $tabla - tabla de bicicletas
- * @param $x - Coordenada x de usuario
- * @param $y - Coordenada x de usuario
- * @return bicicleta más cercana o null
+ * @param array $tabla Tabla de bicicletas
+ * @param float $x Coordenada x de usuario
+ * @param float $y Coordenada y de usuario
+ * @return BiciElectrica|null bicicleta más cercana o null
  */
 function bicimascercana($tabla, $x, $y)
 {
     $bicicerca = null;
-    foreach ($variable as $key => $value) {
-        # code...
+    $menorDistancia = PHP_FLOAT_MAX;
+
+    foreach ($tabla as $bici) {
+        // Evaluamos solo las bicis que estén operativas
+        if ($bici->operativa) {
+            // Llamamos al método distancia() definido en la clase BiciElectrica
+            $distancia = $bici->distancia($x, $y);
+
+            if ($distancia < $menorDistancia) {
+                $menorDistancia = $distancia;
+                $bicicerca = $bici;
+            }
+        }
     }
     
     return $bicicerca;
 }
-
