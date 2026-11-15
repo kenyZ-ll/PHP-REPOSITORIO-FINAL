@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .titulo-formulario {
+      display: flex;
+      color: white;
+      text-shadow: 1px 2px 3px black;
+      align-items: center;
+      justify-content: center;
+      padding: 0px 0px 0px 0px;
+      margin-bottom: 20px;
+      margin-left: 0px;
+      width: 100%;
+      font-family: arial;
+    }
+  </style>
+  <body>
+    <div class="titulo-formulario">
+      <h1>DATOS PERSONALES</h1>
+    </div>
+    <form action="05.php" method="post">
+      <label for="nombre">Nombre: </label>
+      <input type="text" name="nombre" />
+      <br />
+      <label for="apellidos">Apellidos:</label>
+      <input type="text" name="apellidos" />
+
+      <br />
+      <br />
+
+      <label for="edad">Edad:</label>
+      <select name="edad" id="edad">
+        <option value="menor de 55">menor de 55</option>
+        <option value="mayor de 55" checked >mayor de 55</option>
+      </select>
+      <br />
+      <label for="sexo">Sexo: </label>
+      <input type="radio" name="sexo" value="Hombre" checked />
+      <label for="Hombre">Hombre</label>
+
+      <input type="radio" id="mujer" name="sexo" value="Mujer" />
+      <label for="Mujer">Mujer</label> <br />
+
+      <p>Hobbies:</p>
+
+      <input type="checkbox" name="lectura" id="" />
+      <label for="lectura">lectura</label> <br />
+
+      <input type="checkbox" name="ver la tele" id="" />
+      <label for="ver la tele">Ver la tele </label> <br />
+
+      <input type="checkbox" name="hacer deporte" id="" />
+      <label for="hacer deporte">Hacer deporte</label> <br />
+
+      <input type="checkbox" name="salir" id="" />
+      <label for="salir"> Salir de marcha</label> <br /> <br>
+
+      <input type="submit" value="Enviar">
+    </form>
+  </body>
+</html>
