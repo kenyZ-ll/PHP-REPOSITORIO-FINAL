@@ -1,0 +1,23 @@
+<?php
+session_start();
+
+require_once 'modelo/Vuelo.php';
+require_once 'modelo/AccesoDatos.php';
+require_once 'tools.php';
+
+
+
+$ciudad = $_GET['destino'];
+
+$ac = AccesoDatos::initModelo();
+
+if ( $ciudad == "Madrid") {
+        include 'vistas/listado.php';
+    } else {
+        include 'vistas/error.php';
+    }
+
+
+
+
+ 
